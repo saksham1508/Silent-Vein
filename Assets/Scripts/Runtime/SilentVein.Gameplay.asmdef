@@ -1,0 +1,17 @@
+{
+  "name": "SilentVein.Gameplay",
+  "rootNamespace": "SilentVein.Gameplay",
+  "references": [
+    "SilentVein.Core",
+    "SilentVein.Systems"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

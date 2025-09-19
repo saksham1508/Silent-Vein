@@ -1,0 +1,48 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Unity generated
+Library/
+Temp/
+Obj/
+Logs/
+MemoryCaptures/
+Build/
+Builds/
+UserSettings/
+SysInfo.txt
+
+# VS/Mono
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+
+# Crash/Reports
+*.stacktrace
+*.pid
+
+# Android/Gradle caches (Unity)
+.gradle/
+.gradle/
+.gradle-cache/
+
+# Other
+*.apk
+*.aab
+*.unitypackage
