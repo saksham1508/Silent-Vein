@@ -1,0 +1,60 @@
+name: Unity CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build Project
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cache Library
+        uses: actions/cache@v4
+        with:
+          path: Library
+          key: Library-${{ hashFiles('**/Packages/manifest.json') }}
+          restore-keys: |
+            Library-
+
+      - name: Setup Unity
+        uses: game-ci/unity-setup@v4
+        with:
+          unityVersion: 2022.3.62f1
+          cacheUnityInstallation: true
+
+      - name: Activate Unity (ULF)
+        if: ${{ secrets.UNITY_LICENSE != '' }}
+        uses: game-ci/unity-activate@v2
+        with:
+          unityLicense: ${{ secrets.UNITY_LICENSE }}
+
+      - name: Test Mode
+        uses: game-ci/unity-test-runner@v4
+        with:
+          unityVersion: 2022.3.62f1
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          customParameters: -nographics -enableCodeCoverage
+
+      - name: Build Android (AAB)
+        uses: game-ci/unity-builder@v4
+        with:
+          targetPlatform: Android
+          unityVersion: 2022.3.62f1
+          androidKeystorePass: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          androidKeyaliasName: ${{ secrets.ANDROID_KEYALIAS_NAME }}
+          androidKeyaliasPass: ${{ secrets.ANDROID_KEYALIAS_PASS }}
+          allowDirtyBuild: true
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Android-AAB
+          path: build/Android

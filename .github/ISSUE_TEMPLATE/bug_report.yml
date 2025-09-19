@@ -1,0 +1,51 @@
+name: Bug report
+description: Report a bug to help us improve
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: A clear and concise description of what the bug is.
+      placeholder: The game crashes when entering Memory Fracture mode...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Step-by-step instructions to reproduce the behavior.
+      placeholder: 1) Scene..., 2) Action..., 3) Result...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      placeholder: It should...
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      placeholder: Instead, it...
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Game/Commit version
+      placeholder: e.g., commit hash or build tag
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Attach Player.log, Editor.log, or screenshots if applicable.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues
+        - label: I can reproduce this issue consistently

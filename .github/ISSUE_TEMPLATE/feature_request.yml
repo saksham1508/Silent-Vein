@@ -1,0 +1,35 @@
+name: Feature request
+description: Suggest an idea for Silent Vein
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Related problem or context
+      description: Is your feature request related to a problem?
+      placeholder: I'm frustrated when...
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature you'd like.
+      placeholder: Add a timer to Memory Fracture UI...
+      validations:
+        required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      placeholder: Other approaches you’ve thought about.
+  - type: textarea
+    id: additional
+    attributes:
+      label: Additional context
+      placeholder: Mockups, references, or technical constraints.
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I have searched existing issues
+        - label: I am willing to help implement this
